@@ -471,7 +471,7 @@ def create_interface():
         # 处理函数
         def on_convert(audio_paths, use_cuda, use_quantize, progress=gr.Progress()):
             if not audio_paths:
-                return "请选择输入音频文件", [], gr.update(visible=False)
+                return "请选择输入音频文件", [], gr.update(visible=False), gr.update(visible=False), []
 
             all_files = []
             results = []
@@ -492,7 +492,7 @@ def create_interface():
             progress(1.0, desc="全部完成！")
             download_btn_update = gr.update(visible=True) if all_files else gr.update(visible=False)
             download_status_update = gr.update(visible=False)
-            return f"转换完成！共处理 {total_files} 个文件\n" + "\n".join(results), all_files, download_btn_update, download_status_update, all_files
+            return f"处理结束：共处理 {total_files} 个文件，成功 {sum(message.startswith('转换完成') for message in results)} 个，失败 {sum(message.startswith('转换失败') for message in results)} 个\n" + "\n".join(results), all_files, download_btn_update, download_status_update, all_files
 
         # 下载所有文件的函数
         def download_all_files(file_paths, status_output=None):
